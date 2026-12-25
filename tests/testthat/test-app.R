@@ -8,7 +8,7 @@ test_that("server splits an uploaded PDF and offers a ZIP", {
     session$setInputs(split = 1)
     expect_equal(nrow(state$files), 2)
     expect_equal(state$kind, "success")
-    zipfile <- output$download
+    zipfile <- output$get_files
     expect_equal(sort(zip::zip_list(zipfile)$filename), c("report_p1-2.pdf", "report_p4-6.pdf"))
 
     session$setInputs(ranges = "1-9", split = 2)
@@ -19,7 +19,7 @@ test_that("server splits an uploaded PDF and offers a ZIP", {
     expect_equal(state$files$n_pages, c(4L, 2L))
 
     session$setInputs(mode = "ranges", ranges = "2", split = 4)
-    single <- output$download
+    single <- output$get_files
     expect_equal(qpdf::pdf_length(single), 1L)
   })
 })

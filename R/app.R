@@ -47,6 +47,7 @@ pdfsplitr_ui <- function() {
       shiny::actionButton("split", "Split PDF", class = "btn-primary"),
       shiny::uiOutput("download_ui")
     ),
+    browser_download_fix(),
     shiny::uiOutput("message"),
     bslib::layout_columns(
       col_widths = c(7, 5),
@@ -178,10 +179,10 @@ pdfsplitr_server <- function(input, output, session) {
     f <- state$files
     shiny::req(f)
     label <- if (nrow(f) == 1) "Download PDF" else sprintf("Download ZIP (%d files)", nrow(f))
-    shiny::downloadButton("download", label, class = "btn-success w-100 mt-2")
+    shiny::downloadButton("get_files", label, class = "btn-success w-100 mt-2")
   })
 
-  output$download <- shiny::downloadHandler(
+  output$get_files <- shiny::downloadHandler(
     filename = function() {
       f <- state$files
       if (nrow(f) == 1) f$name else paste0(safe_name(doc()$name), "_split.zip")
